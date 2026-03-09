@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mama's Golden 50th 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-bright: #FFE066;
+    --gold-dark: #8B6914;
+    --champagne: #F5E6C8;
+    --cream: #FDF6E3;
+    --deep: #1A0E00;
+    --rich: #2C1A00;
+    --white: #FFFEF9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 20px; height: 20px;
+    background: radial-gradient(circle, var(--gold-bright), var(--gold));
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-trail {
+    width: 8px; height: 8px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+    transition: 0.15s;
+    mix-blend-mode: screen;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, rgba(26,14,0,0.95), transparent);
+    padding: 20px 40px 30px;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: none;
+    padding: 8px 18px;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+    position: relative;
+  }
+  .nav-btn::after {
+    content: '◆';
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.4em;
+    color: var(--gold-dark);
+  }
+  .nav-btn:last-child::after { display: none; }
+  .nav-btn:hover, .nav-btn.active { opacity: 1; color: var(--gold-bright); }
+
+  /* PAGES */
+  .page {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .page.active { display: flex; flex-direction: column; }
+
+  /* Shimmer overlay */
+  .shimmer-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ============ PAGE 1: HERO ============ */
+  #page-hero {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(ellipse at center, #2C1A00 0%, #1A0A00 40%, #0D0500 100%);
+  }
+
+  canvas#confetti { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 120px 40px 60px;
+  }
+
+  .crown-icon {
+    font-size: 3rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  .hero-subtitle-top {
+    font-family: 'Petit Formal Script', cursive;
+    color: var(--gold-light);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.3s;
+  }
+
+  .hero-fifty {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(8rem, 25vw, 18rem);
+    font-weight: 900;
+    line-height: 0.85;
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 30%, var(--gold-bright) 50%, var(--gold) 70%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 200%;
+    animation: shimmerText 3s ease-in-out infinite, fadeUp 1s ease forwards 0.6s;
+    opacity: 0;
+    filter: drop-shadow(0 0 40px rgba(201,168,76,0.3));
+  }
+  @keyframes shimmerText {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--champagne);
+    line-height: 1.1;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.9s;
+  }
+  .hero-title span {
+    display: block;
+    font-weight: 700;
+    font-style: normal;
+    color: var(--gold-light);
+  }
+
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.2s;
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+  .divider-ornament::before, .divider-ornament::after {
+    content: '';
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .hero-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--gold-light);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.5s;
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    opacity: 0.5;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    z-index: 3;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+
+  /* Gold particles */
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particleFly linear infinite;
+    opacity: 0;
+  }
+  @keyframes particleFly {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-20vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ============ PAGE 2: TRIBUTE ============ */
+  #page-tribute {
+    background: linear-gradient(160deg, #1C0F00 0%, #2A1800 50%, #1C0F00 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 100px 40px;
+  }
+
+  .tribute-wrapper {
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 700;
+    color: var(--champagne);
+    margin-bottom: 40px;
+    line-height: 1.1;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .tribute-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2px;
+    margin: 50px 0;
+  }
+
+  .tribute-card {
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 40px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: none;
+  }
+  .tribute-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .tribute-card:hover { background: rgba(201,168,76,0.08); }
+  .tribute-card:hover::before { transform: scaleX(1); }
+
+  .card-icon { font-size: 2.5rem; margin-bottom: 15px; display: block; }
+  .card-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .card-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    opacity: 0.7;
+    margin-top: 5px;
+  }
+
+  .tribute-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-style: italic;
+    color: var(--champagne);
+    line-height: 1.7;
+    padding: 50px;
+    border: 1px solid rgba(201,168,76,0.2);
+    position: relative;
+    margin-top: 50px;
+    background: rgba(201,168,76,0.03);
+  }
+  .tribute-quote::before, .tribute-quote::after {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: var(--gold);
+    opacity: 0.15;
+    position: absolute;
+    line-height: 1;
+  }
+  .tribute-quote::before { content: '\201C'; top: -10px; left: 20px; }
+  .tribute-quote::after { content: '\201D'; bottom: -50px; right: 20px; }
+  .quote-author {
+    display: block;
+    margin-top: 20px;
+    font-style: normal;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ============ PAGE 3: MEMORIES ============ */
+  #page-memories {
+    background: var(--deep);
+    padding: 100px 40px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .memories-container {
+    max-width: 1100px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .memories-header { text-align: center; margin-bottom: 60px; }
+
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    perspective: 1000px;
+  }
+
+  .polaroid {
+    background: #FDF6E3;
+    padding: 15px 15px 50px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(201,168,76,0.1);
+    transform: rotate(var(--rot, 0deg));
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: none;
+    position: relative;
+  }
+  .polaroid:hover {
+    transform: rotate(0deg) scale(1.05) translateY(-10px);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.9), 0 0 30px rgba(201,168,76,0.2);
+    z-index: 10;
+  }
+
+  .polaroid-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #2C1A00, #1A0E00);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .polaroid-img .placeholder-art {
+    font-size: 4rem;
+    opacity: 0.6;
+    position: relative;
+    z-index: 1;
+  }
+  .polaroid-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), transparent, rgba(201,168,76,0.05));
+  }
+
+  .polaroid-caption {
+    text-align: center;
+    margin-top: 12px;
+    font-family: 'Petit Formal Script', cursive;
+    font-size: 1.1rem;
+    color: #3A2800;
+  }
+  .polaroid-year {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: #8B7040;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .upload-hint {
+    text-align: center;
+    margin-top: 50px;
+    padding: 30px;
+    border: 1px dashed rgba(201,168,76,0.3);
+    color: var(--gold);
+    opacity: 0.7;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ============ PAGE 4: LETTER ============ */
+  #page-wishes {
+    background: linear-gradient(160deg, #1A0E00 0%, #100800 50%, #1A0E00 100%);
+    padding: 100px 40px 80px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .letter-container {
+    max-width: 780px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .letter-header { text-align: center; margin-bottom: 50px; }
+
+  .letter-paper {
+    background: linear-gradient(170deg, #FFFDF5 0%, #FDF6E3 60%, #FAF0D0 100%);
+    padding: 60px 70px;
+    position: relative;
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.7),
+      0 0 0 1px rgba(201,168,76,0.3),
+      inset 0 0 60px rgba(201,168,76,0.05);
+  }
+  .letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 70px; right: 70px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .letter-paper::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 70px; right: 70px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  /* subtle ruled lines */
+  .letter-lines {
+    position: absolute;
+    inset: 60px 70px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 37px,
+      rgba(201,168,76,0.12) 37px,
+      rgba(201,168,76,0.12) 38px
+    );
+    pointer-events: none;
+  }
+
+  .letter-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: #8B7040;
+    text-align: right;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+    text-transform: uppercase;
+  }
+
+  .letter-salutation {
+    font-family: 'Petit Formal Script', cursive;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: #3A2800;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    line-height: 2;
+    color: #2C1A00;
+    position: relative;
+    z-index: 1;
+  }
+
+  .letter-body p { margin-bottom: 24px; }
+  .letter-body p:last-child { margin-bottom: 0; }
+
+  .letter-body em {
+    font-style: italic;
+    color: #5C3A00;
+  }
+
+  .letter-closing {
+    margin-top: 36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .letter-closing-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: #5C3A00;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .letter-signature {
+    font-family: 'Petit Formal Script', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: #3A2800;
+    margin-top: 6px;
+  }
+
+  .letter-seal {
+    text-align: center;
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .letter-seal-circle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    border: 2px solid var(--gold-dark);
+    background: radial-gradient(circle, #FFF8DC, #F5E6A0);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    font-size: 1.6rem;
+  }
+  .seal-text {
+    font-size: 0.45rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-top: 2px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .letter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 40px;
+  }
+  .letter-tab {
+    background: none;
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 12px 32px;
+    cursor: none;
+    opacity: 0.5;
+    transition: all 0.3s;
+  }
+  .letter-tab:not(:last-child) { border-right: none; }
+  .letter-tab.active {
+    opacity: 1;
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+    color: var(--gold-bright);
+  }
+  .letter-tab:hover { opacity: 0.85; }
+  .letter-slide { display: none; }
+  .letter-slide.active { display: block; animation: fadeUp 0.5s ease forwards; }
+
+  @media (max-width: 600px) {
+    .letter-paper { padding: 40px 28px; }
+    .letter-paper::before, .letter-paper::after { left: 28px; right: 28px; }
+    .letter-lines { inset: 40px 28px; }
+  }
+
+  /* ============ PAGE 5: TOAST ============ */
+  #page-toast {
+    background: radial-gradient(ellipse at center bottom, #2C1800 0%, #150900 60%, #0A0400 100%);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 40px;
+  }
+
+  .toast-content {
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .champagne-glass {
+    font-size: 5rem;
+    animation: clink 2s ease-in-out infinite;
+    display: inline-block;
+    margin-bottom: 30px;
+  }
+  @keyframes clink {
+    0%,90%,100% { transform: rotate(0deg); }
+    92% { transform: rotate(-15deg); }
+    96% { transform: rotate(15deg); }
+  }
+
+  .toast-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.5rem);
+    font-style: italic;
+    color: var(--champagne);
+    line-height: 1.8;
+    margin: 30px 0;
+  }
+  .toast-text strong {
+    color: var(--gold-bright);
+    font-style: normal;
+  }
+
+  .age-counter {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 40px 60px;
+    margin: 40px 0;
+    position: relative;
+  }
+  .age-counter::before, .age-counter::after {
+    content: '✦';
+    position: absolute;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+  .age-counter::before { top: 10px; left: 10px; }
+  .age-counter::after { bottom: 10px; right: 10px; }
+
+  .counter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 15vw, 10rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold-bright), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    background-size: 200%;
+    animation: shimmerText 2s ease infinite;
+  }
+  .counter-label {
+    font-size: 0.9rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-top: 10px;
+  }
+
+  .toast-cta {
+    background: none;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 50px;
+    cursor: none;
+    transition: all 0.3s;
+    margin-top: 20px;
+  }
+  .toast-cta:hover {
+    background: var(--gold);
+    color: var(--deep);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px rgba(201,168,76,0.4);
+  }
+
+  .fireworks-hint {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    opacity: 0.5;
+    margin-top: 10px;
+    display: block;
+  }
+
+  @keyframes dropFall {
+    0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(100vh) rotate(360deg); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* Sparkle on hover */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9997;
+    font-size: 1rem;
+    animation: sparkleAnim 0.8s ease forwards;
+  }
+  @keyframes sparkleAnim {
+    0% { opacity: 1; transform: translate(-50%,-50%) scale(0) rotate(0deg); }
+    50% { opacity: 1; transform: translate(-50%,-50%) scale(1) rotate(180deg); }
+    100% { opacity: 0; transform: translate(-50%,-100%) scale(0.5) rotate(360deg); }
+  }
+
+  /* Ribbon decoration */
+  .corner-deco {
+    position: absolute;
+    width: 150px; height: 150px;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .corner-deco.tl { top: 60px; left: 20px; }
+  .corner-deco.tr { top: 60px; right: 20px; transform: scaleX(-1); }
+  .corner-deco.bl { bottom: 20px; left: 20px; transform: scaleY(-1); }
+  .corner-deco.br { bottom: 20px; right: 20px; transform: scale(-1,-1); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { flex-wrap: wrap; gap: 0; padding: 15px 10px 20px; }
+    .nav-btn { font-size: 0.65rem; padding: 6px 10px; }
+    .tribute-grid { grid-template-columns: 1fr 1fr; }
+    .wish-form { padding: 25px; }
+  }
+
+  /* Mobile: 480px and below */
+  @media (max-width: 480px) {
+    /* Nav — icon-only on very small */
+    nav { padding: 10px 6px 14px; }
+    .nav-btn { font-size: 0.55rem; padding: 5px 7px; letter-spacing: 0.05em; }
+
+    /* Hero */
+    .hero-content { padding: 90px 18px 50px; gap: 10px; }
+    .hero-subtitle-top { font-size: 1rem; }
+    .hero-fifty { font-size: clamp(5rem, 30vw, 8rem); }
+    .hero-title { font-size: clamp(1.3rem, 5.5vw, 2rem); }
+    .hero-date { font-size: 0.7rem; letter-spacing: 0.15em; }
+    .divider-ornament { font-size: 0.9rem; gap: 8px; }
+    .divider-ornament::before, .divider-ornament::after { width: 24px; }
+
+    /* Tribute */
+    #page-tribute { padding: 80px 16px 50px; }
+    .section-title { font-size: clamp(1.8rem, 7vw, 3rem); }
+    .tribute-grid { grid-template-columns: 1fr; gap: 1px; }
+    .tribute-card { padding: 22px 20px; }
+    .card-number { font-size: 2.5rem; }
+    .tribute-quote { padding: 24px 18px; margin-top: 30px; }
+
+    /* Memories */
+    #page-memories { padding: 80px 16px 50px; }
+    .polaroid-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .polaroid { padding: 10px 10px 38px; }
+    .polaroid-caption { font-size: 0.85rem; }
+
+    /* Letter */
+    #page-wishes { padding: 80px 14px 50px; }
+    .letter-paper { padding: 28px 18px 34px; }
+    .letter-paper::before, .letter-paper::after { left: 18px; right: 18px; }
+    .letter-lines { inset: 28px 18px; }
+    .letter-salutation { font-size: clamp(1.3rem, 5vw, 1.8rem); }
+    .letter-body { font-size: 1rem; line-height: 1.85; }
+    .letter-signature { font-size: clamp(1.4rem, 5.5vw, 2rem); }
+    .letter-tab { font-size: 0.62rem; padding: 8px 14px; }
+    .letter-seal-circle { width: 72px; height: 72px; font-size: 1.3rem; }
+
+    /* Toast */
+    #page-toast { padding: 80px 16px 50px; }
+    .age-counter { padding: 22px 28px; }
+    .counter-num { font-size: clamp(4rem, 18vw, 7rem); }
+    .toast-text { font-size: clamp(1.1rem, 3.5vw, 1.6rem); }
+    .toast-cta { padding: 14px 32px; font-size: 0.9rem; }
+
+    /* Countdown */
+    .cd-number { font-size: clamp(8rem, 38vw, 14rem); }
+    .cd-happy { font-size: clamp(1.8rem, 6.5vw, 3rem); }
+    .cd-bday { font-size: clamp(2.2rem, 12vw, 5rem); }
+    .cd-mama { font-size: clamp(1.4rem, 5vw, 2.8rem); }
+    .cd-hearts { font-size: 1.2rem; letter-spacing: 0.15em; }
+    .cd-tap { font-size: 0.7rem; }
+  }
+
+  /* Very small: 360px and below */
+  @media (max-width: 360px) {
+    nav { gap: 0; }
+    .nav-btn { font-size: 0.5rem; padding: 5px 6px; }
+    .hero-fifty { font-size: clamp(4.5rem, 32vw, 7rem); }
+    .polaroid-grid { grid-template-columns: 1fr; max-width: 260px; margin: 0 auto; }
+    .letter-tab { padding: 8px 12px; font-size: 0.55rem; }
+  }
+
+  /* ============ COUNTDOWN OVERLAY ============ */
+  #countdown-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0D0500;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  #countdown-overlay.hidden {
+    pointer-events: none;
+    animation: overlayFadeOut 0.8s ease forwards;
+  }
+  @keyframes overlayFadeOut { to { opacity: 0; } }
+
+  .cd-number {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(10rem, 35vw, 22rem);
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold-bright), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200%;
+    animation: shimmerText 1.5s ease infinite;
+    display: none;
+    filter: drop-shadow(0 0 60px rgba(201,168,76,0.4));
+  }
+  .cd-number.show {
+    display: block;
+    animation: cdPop 0.6s cubic-bezier(0.175,0.885,0.32,1.275) forwards, shimmerText 1.5s ease infinite;
+  }
+  .cd-number.shrink { animation: cdShrink 0.35s ease-in forwards; }
+  @keyframes cdPop {
+    0%   { opacity: 0; transform: scale(2.2); }
+    60%  { opacity: 1; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes cdShrink { to { opacity: 0; transform: scale(0.3); } }
+
+  .cd-message { display: none; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 20px; }
+  .cd-message.show { display: flex; }
+  .cd-happy {
+    font-family: 'Petit Formal Script', cursive;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    color: var(--champagne);
+    opacity: 0; animation: fadeUp 0.8s ease forwards 0.1s;
+  }
+  .cd-bday {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 12vw, 9rem);
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold-bright), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200%;
+    animation: shimmerText 2s ease infinite, fadeUp 0.8s ease forwards 0.4s;
+    opacity: 0;
+    filter: drop-shadow(0 0 50px rgba(201,168,76,0.5));
+  }
+  .cd-mama {
+    font-family: 'Petit Formal Script', cursive;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    color: var(--gold-light);
+    opacity: 0; animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+  .cd-hearts {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    letter-spacing: 0.3em;
+    opacity: 0; animation: fadeUp 0.8s ease forwards 1s;
+  }
+  .cd-tap {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.8s, pulse 2s ease infinite 2.5s;
+    margin-top: 20px;
+    cursor: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- COUNTDOWN OVERLAY -->
+<div id="countdown-overlay" onclick="dismissCountdown()">
+  <div class="cd-number" id="cd-num"></div>
+  <div class="cd-message" id="cd-msg">
+    <div class="cd-happy">Happy</div>
+    <div class="cd-bday">Birthday</div>
+    <div class="cd-mama">Mama 👑</div>
+    <div class="cd-hearts">💛 ✦ 💛 ✦ 💛</div>
+    <div class="cd-tap">Tap anywhere to enter</div>
+  </div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<nav>
+  <button class="nav-btn active" onclick="showPage('hero')">Welcome</button>
+  <button class="nav-btn" onclick="showPage('tribute')">50th Years</button>
+  <button class="nav-btn" onclick="showPage('memories')">Memories</button>
+  <button class="nav-btn" onclick="showPage('wishes')">Letter 💌</button>
+  <button class="nav-btn" onclick="showPage('toast')">Toast 🥂</button>
+</nav>
+
+<!-- PAGE 1: HERO -->
+<div id="page-hero" class="page active">
+  <canvas id="confetti"></canvas>
+  <div class="shimmer-bg"></div>
+
+  <!-- Floating particles -->
+  <div id="particles"></div>
+
+  <div class="hero-content">
+    <div class="crown-icon">👑</div>
+    <div class="hero-subtitle-top">Celebrating the extraordinary</div>
+    <div class="hero-fifty">50th</div>
+    <div class="hero-title">
+      Happy Birthday,<br>
+      <span>Dearest Mama</span>
+    </div>
+    <div class="divider-ornament">✦ ✦ ✦</div>
+    <div class="hero-date">A Golden Jubilee · Fifty Fabulous Years</div>
+  </div>
+
+  <div class="hero-scroll-hint" onclick="showPage('tribute')">
+    ↓ Begin the celebration ↓
+  </div>
+</div>
+
+<!-- PAGE 2: TRIBUTE -->
+<div id="page-tribute" class="page">
+  <div class="shimmer-bg"></div>
+  <div class="tribute-wrapper fade-in" id="tribute-content">
+    <div class="section-label">✦ A Life Well Lived ✦</div>
+    <h2 class="section-title">Fifty Years of <em>Love, Grace & Wonder</em></h2>
+
+    <div class="tribute-grid">
+      <div class="tribute-card">
+        <span class="card-icon">💛</span>
+        <span class="card-number" data-count="50">0</span>
+        <span class="card-label">Years of Wisdom</span>
+      </div>
+      <div class="tribute-card">
+        <span class="card-icon">🌸</span>
+        <span class="card-number" data-count="18250">0</span>
+        <span class="card-label">Days Filled with Light</span>
+      </div>
+      <div class="tribute-card">
+        <span class="card-icon">⭐</span>
+        <span class="card-number" data-count="438288">0</span>
+        <span class="card-label">Hours of Love Given</span>
+      </div>
+    </div>
+
+    <blockquote class="tribute-quote">
+      A mother's love is the golden thread that holds the world together.
+      You have woven yours so beautifully into everything we are
+      and everything we will ever hope to be.
+      <span class="quote-author">— With all our love, always</span>
+    </blockquote>
+  </div>
+</div>
+
+<!-- PAGE 3: MEMORIES -->
+<div id="page-memories" class="page">
+  <div class="shimmer-bg"></div>
+  <div class="memories-container">
+    <div class="memories-header fade-in">
+      <div class="section-label">✦ Through the Years ✦</div>
+      <h2 class="section-title">A Gallery of <em>Treasured Moments</em></h2>
+    </div>
+
+    <div class="polaroid-grid" id="polaroid-grid">
+      <div class="polaroid" style="--rot:-3deg">
+        <div class="polaroid-img">
+          <img src="pic7.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid-caption"></div>
+        <div class="polaroid-year">··</div>
+      </div>
+      <div class="polaroid" style="--rot:2deg">
+        <div class="polaroid-img">
+          <img src="pic5.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid-caption"></div>
+        <div class="polaroid-year">··</div>
+      </div>
+      <div class="polaroid" style="--rot:-1.5deg">
+        <div class="polaroid-img">
+          <img src="pic6.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid-caption"></div>
+        <div class="polaroid-year">··</div>
+      </div>
+      <div class="polaroid" style="--rot:3deg">
+        <div class="polaroid-img">
+          <img src="pic4.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid-caption"></div>
+        <div class="polaroid-year">··</div>
+      </div>
+      <div class="polaroid" style="--rot:-2deg">
+        <div class="polaroid-img">
+          <img src="pic3.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid-caption"></div>
+        <div class="polaroid-year">··</div>
+      </div>
+      <div class="polaroid" style="--rot:1deg">
+        <div class="polaroid-img">
+          <img src="pic1.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid-caption"></div>
+        <div class="polaroid-year">··</div>
+      </div>
+
+       <div class="polaroid" style="--rot:1deg">
+        <div class="polaroid-img">
+          <img src="pic2.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid-caption"></div>
+        <div class="polaroid-year">··</div>
+      </div>
+    </div>
+
+    <div class="upload-hint fade-in">
+      </div>
+  </div>
+</div>
+
+<!-- PAGE 4: LETTER -->
+<div id="page-wishes" class="page">
+  <div class="shimmer-bg"></div>
+  <div class="letter-container">
+    <div class="letter-header fade-in">
+      <div class="section-label">✦ Letters to Mama ✦</div>
+    </div>
+
+    <div class="letter-tabs fade-in">
+      <button class="letter-tab active" onclick="switchLetter(0)">Aziel</button>
+      <button class="letter-tab" onclick="switchLetter(1)">Agee</button>
+      <button class="letter-tab" onclick="switchLetter(2)">Dev</button>
+    </div>
+
+    <!-- LETTER 1 -->
+    <div class="letter-slide active" id="letter-0">
+      <div class="letter-paper">
+        <div class="letter-lines"></div>
+        <div class="letter-date">Happy Birthday, Mama, Mimpoy, Mommy, Mader, Nanay
+</div>
+        <div class="letter-salutation">Dear Mama,</div> 
+        <div class="letter-body">
+          <p>Thank you for all the sacrifices, the unending love, the care, the support, and everything you have done for us. I am so grateful for your life, and I always thank God for the biggest blessing He gave us, which is you. I am always proud of you, Mama, for achieving the goals you once only dreamed of, whether they were small or big.
+</p>
+    <p>You are my safe place, and I always find comfort in your words. I miss your scoldings and how you always talk about why we didn’t sweep the floor every time you come home. I miss your silly jokes, where you laugh so hard even when we don’t find them funny. I miss us going out together and how I would just point at the food I want, and you would buy it for me. I miss your smell, Mama, the kind of smell that always brings me comfort. I miss your kisses and how I cling to your arms. I miss looking for you every time I go home. I miss shouting or calling “Mama” in the house. I miss waiting for you at home.
+</p>
+          <p>I miss being babied by you, and Mama, I will always be your baby. I want you to know that I will achieve my goals and dreams, not just for myself but for you as well. I want to repay everything you’ve done for me and for my siblings, even though your love and sacrifices are priceless. You are my inspiration and the first person I look up to. Thank you for shaping me and for always guiding me. Always remember, Mama, that I love you.</p>
+          <p>Congratulations also, Mama, for becoming a UKRN.</p>
+          <p>Happy birthday once again to the person with the kindest and purest heart. You’re turning 50 but still look so young. May God always be with you, Mama. Enjoy your day with Tatay and Koko.</p>
+          
+        </div>
+        <div class="letter-closing">
+          <div class="letter-closing-line">With all my love, always and forever,</div>
+          <div class="letter-signature">Aziel💛</div>
+        </div>
+        <div class="letter-seal">
+          <div class="letter-seal-circle">💛<span class="seal-text">50 · Golden</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LETTER 2 -->
+    <div class="letter-slide" id="letter-1">
+      <div class="letter-paper">
+        <div class="letter-lines"></div>
+        <div class="letter-date">To my wonderful mama</div>
+        <div class="letter-salutation">Dear Mama,</div>
+        <div class="letter-body">
+          <p>Happy Birthday mama!! I don't wanna mention your age since u still look like in your 20s, charot. Hii mama, I always thank God you are my mama. Thank you mama for your sacrifices and for your hard work, I know it is not easy, pero imo jud na ginabuhat gyud permi for us, and pls do remember to rest and enjoy mama. Thank you pod mama sa permi nga pagsabot and pagpasensya sa amoa, we may really be stubborn and maldita, and sorry for those times ma.</p>
+          <p>Just know mama I'm also trying my best always to make u happy and not worry, especially that you are away from us. Also ma, sorry if I haven't made to Honor List for the 1st semester mama, but i know u have seen my grades and i hope u r still proud of me hehehe. Moreover (moreoverr??), i miss you na beri much mama, and honestly i always look forward for our graduation and the only reason for that is me hoping makauli mo.  But I know God has another plan, and I always trust his plans and timing, and hinuon, we don't know pa man, and it's still next year pa.</p>
+          <p>I miss you very muxch na mama, even tho guwang nako ma I still hope makadulog ko nimo utro ma kay gimingaw nasab kos imong bahoo BWAHAHAH. Pero bitaw ma uy, ang pinaka like abot jud sa akoa mind pag dumdom nga 50 naman diay si mama, very fast ra jud diay ang panahon ba, and while I'm reaching to finish my studies and growing to be an adult, u, my parents are getting older napod. So i alwayss hopeee maka bondbond pa jud tayooo minsayy coz i miss u beri muchu na mamaa. </p>
+          <p>Lastly, Salamat jud kaayo mama for your love, understanding, and caree, u really are the bestt mimpoyyyy. I love you mama very much (and sorry if katong naa pa ka diri pilipins I can't really express the "I love you" word, but always know mama that i express it in actions). I continually pray to God to keep you safe and give u long life. Please don't stress urself always ma and just be happy with ur work. </p>
+          <p>Congratulations pod mama for ur achievements and I am very proud of u mama for reaching your goals and the soonest u will have that "UKRN" after your surname. You are a greaaAaatt mama, bright jud ka ma liwat ko awe. 
+I'm happy sab gyd ma because i know this really is ur dream pod, and u are slowly reaching it by God's grace. I love you ma, I miss you, take care permi, and most of all keep devoted to God and trust His plans. HAPPY BIRTHDAY, MAMA MIMPOY!!</p>
+          <p><em>With the love of God and me 
+Mwah mwahhhhhh😘</em></p>
+        </div>
+        <div class="letter-closing">
+          <div class="letter-closing-line">Yours, with so much love,</div>
+          <div class="letter-signature">Agee🌸</div>
+        </div>
+        <div class="letter-seal">
+          <div class="letter-seal-circle">🌸<span class="seal-text">With Love</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LETTER 3 -->
+    <div class="letter-slide" id="letter-2">
+      <div class="letter-paper">
+        <div class="letter-lines"></div>
+        <div class="letter-date">On this golden day — your 50th birthday</div>
+        <div class="letter-salutation">Dear Tita,</div>
+        <div class="letter-body">
+          <p>Happy Golden Birthday!</p>
+          <p>I just want to greet you a very happy birthday and say thank you for being such a kind and loving mother. Dako kaayo akong respeto og pasalamat sa imong pag-atiman og pagpadako sa imong pamilya. You are truly a strong and wonderful woman.</p>
+          <p>On this special day, I pray that God will continue to bless you with good health, happiness, and many more birthdays to celebrate. Deserve ka kaayo og kalipay og mga panalangin sa imong kinabuhi.</p>
+          <p>Salamat pud sa imong kabuotan og sa pag-welcome nako(unta). I appreciate you and your family so much.</p>
+          <p>Enjoy your Golden Birthday celebration! May this day be filled with love, laughter, and beautiful memories with the people who love you.</em></p>
+          <p>Happy Birthday again, Tita! 🎂💛</p>
+        </div>
+        <div class="letter-closing">
+          <div class="letter-closing-line">With respect,</div>
+          <div class="letter-signature">The Developer-Lloyd 💻</div>
+        </div>
+        <div class="letter-seal">
+          <div class="letter-seal-circle">💻<span class="seal-text">Made with Love</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PAGE 5: TOAST -->
+<div id="page-toast" class="page">
+  <div class="shimmer-bg"></div>
+  <div id="emoji-burst" style="position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;"></div>
+  <div class="toast-content" style="position:relative;z-index:3;">
+    <div class="champagne-glass">🥂</div>
+
+    <div class="section-label">✦ Raise Your Glass ✦</div>
+
+    <div class="age-counter">
+      <span class="counter-num">50th</span>
+      <span class="counter-label">Golden Years</span>
+    </div>
+
+    <p class="toast-text">
+      To a woman who has turned <strong>fifty years</strong> into a masterpiece —<br>
+      of strength, of kindness, of laughter, of love.<br><br>
+      May this golden chapter be your most<br>
+      <strong>brilliant, beautiful, and joyful</strong> yet.
+    </p>
+
+    <button class="toast-cta" onclick="celebrate()">🎉 Celebrate! 🎉</button>
+    <span class="fireworks-hint">Click to celebrate!</span>
+  </div>
+</div>
+
+<script>
+// ─── CURSOR ───────────────────────────────────
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+  // Spawn sparkle occasionally
+  if (Math.random() < 0.08) spawnSparkle(mx, my);
+});
+
+setInterval(() => {
+  tx += (mx - tx) * 0.15;
+  ty += (my - ty) * 0.15;
+  trail.style.left = tx + 'px';
+  trail.style.top = ty + 'px';
+}, 16);
+
+function spawnSparkle(x, y) {
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  const icons = ['✦','✧','⭐','✨','💫','🌟','◆','◇'];
+  s.textContent = icons[Math.floor(Math.random() * icons.length)];
+  s.style.left = x + 'px';
+  s.style.top = y + 'px';
+  s.style.color = ['#FFE066','#C9A84C','#F0D080','#FFF8DC'][Math.floor(Math.random()*4)];
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 800);
+}
+
+// ─── PARTICLES ────────────────────────────────
+function createParticles() {
+  const container = document.getElementById('particles');
+  if (!container) return;
+  container.innerHTML = '';
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = p.style.height = (Math.random() * 4 + 1) + 'px';
+    p.style.animationDuration = (Math.random() * 10 + 8) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    p.style.opacity = Math.random() * 0.8;
+    const colors = ['#FFE066','#C9A84C','#F0D080','#FFF8DC','#8B6914'];
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// ─── CONFETTI ─────────────────────────────────
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+let pieces = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function createConfetti() {
+  const colors = ['#FFE066','#C9A84C','#F0D080','#FFF8DC','#8B6914','#FFFFFF','#FFA500'];
+  for (let i = 0; i < 80; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 8 + 3,
+      h: Math.random() * 4 + 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * 360,
+      rotSpeed: (Math.random() - 0.5) * 4,
+      speed: Math.random() * 2 + 0.5,
+      drift: (Math.random() - 0.5) * 0.5,
+      alpha: Math.random() * 0.7 + 0.3,
+    });
+  }
+}
+createConfetti();
+
+function animateConfetti() {
+  if (document.getElementById('page-hero').classList.contains('active')) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.speed;
+      p.x += p.drift;
+      p.rot += p.rotSpeed;
+      if (p.y > canvas.height) { p.y = -10; p.x = Math.random() * canvas.width; }
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+  }
+  requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+
+// ─── NAVIGATION ───────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.textContent.toLowerCase().includes(id) || 
+        (id === 'hero' && b.textContent.includes('Welcome')) ||
+        (id === 'tribute' && b.textContent.includes('50')) ||
+        (id === 'memories' && b.textContent.includes('Mem')) ||
+        (id === 'wishes' && b.textContent.includes('Letter')) ||
+        (id === 'toast' && b.textContent.includes('Toast'))) {
+      b.classList.add('active');
+    }
+  });
+  // Trigger fade-ins
+  setTimeout(() => {
+    document.querySelectorAll(`#page-${id} .fade-in`).forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 150);
+    });
+  }, 50);
+  // Trigger counters on tribute page
+  if (id === 'tribute') startCounters();
+  // Toast page - no auto-animation
+}
+
+// ─── COUNTERS ─────────────────────────────────
+function startCounters() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.dataset.count);
+    const duration = 2000;
+    const steps = 60;
+    const increment = target / steps;
+    let current = 0;
+    const timer = setInterval(() => {
+      current = Math.min(current + increment, target);
+      el.textContent = Math.floor(current).toLocaleString();
+      if (current >= target) clearInterval(timer);
+    }, duration / steps);
+  });
+}
+
+// ─── LETTER TABS ──────────────────────────────
+function switchLetter(idx) {
+  document.querySelectorAll('.letter-slide').forEach((el, i) => {
+    el.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.letter-tab').forEach((el, i) => {
+    el.classList.toggle('active', i === idx);
+  });
+}
+
+// ─── CELEBRATE (lightweight) ──────────────────
+function celebrate() {
+  const container = document.getElementById('emoji-burst');
+  container.innerHTML = '';
+  const emojis = ['🎉','✨','🌟','💛','🥂','🎊','⭐','💫'];
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('span');
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.cssText = `
+      position:absolute;
+      left:${10 + Math.random() * 80}%;
+      top:-40px;
+      font-size:${1.5 + Math.random() * 1.5}rem;
+      animation: dropFall ${2 + Math.random() * 2}s ease-in ${Math.random() * 0.8}s forwards;
+      opacity:0;
+    `;
+    container.appendChild(el);
+  }
+  setTimeout(() => container.innerHTML = '', 5000);
+}
+
+// ─── COUNTDOWN ────────────────────────────────
+(function() {
+  const overlay = document.getElementById('countdown-overlay');
+  const numEl   = document.getElementById('cd-num');
+  const msgEl   = document.getElementById('cd-msg');
+  const steps   = [5, 4, 3, 2, 1];
+  let i = 0;
+
+  function showStep() {
+    numEl.textContent = steps[i];
+    numEl.className = 'cd-number show';
+    setTimeout(() => {
+      numEl.className = 'cd-number shrink';
+      setTimeout(() => {
+        i++;
+        if (i < steps.length) showStep();
+        else showMessage();
+      }, 350);
+    }, 750);
+  }
+
+  function showMessage() {
+    numEl.style.display = 'none';
+    msgEl.classList.add('show');
+  }
+
+  setTimeout(showStep, 400);
+})();
+
+function dismissCountdown() {
+  const overlay = document.getElementById('countdown-overlay');
+  if (!document.getElementById('cd-msg').classList.contains('show')) return;
+  overlay.classList.add('hidden');
+  setTimeout(() => overlay.remove(), 800);
+}
+
+// ─── INIT ─────────────────────────────────────
+showPage('hero');
+</script>
+</body>
+</html>
